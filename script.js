@@ -65,6 +65,12 @@ let trains;
 function updateDiagram(){
 
 const today = new Date();
+const m = today.getMonth() + 1;
+const d = today.getDate();
+
+// 年末年始（12/30〜1/3）判定
+const isYearEndNewYear =
+(m === 12 && d >= 30) || (m === 1 && d <= 3);
 
 const isWeekend =
 today.getDay() === 0 || today.getDay() === 6;
@@ -72,7 +78,7 @@ today.getDay() === 0 || today.getDay() === 6;
 const isHoliday =
 isJapaneseHoliday(today);
 
-if(isWeekend || isHoliday){
+if(isYearEndNewYear || isWeekend || isHoliday){
 
 trains = trains_holiday;
 
